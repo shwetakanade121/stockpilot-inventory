@@ -1,0 +1,18 @@
+function Sidebar() {
+  return (
+    <aside className="w-64 min-h-screen bg-slate-900 text-white p-6">
+      <h2 className="text-2xl font-bold">StockPilot</h2>
+
+      <nav className="mt-10">
+        <ul className="space-y-4">
+          <li className="cursor-pointer hover:text-blue-400">Dashboard</li>
+          <li className="cursor-pointer hover:text-blue-400">Products</li>
+          <li className="cursor-pointer hover:text-blue-400">Categories</li>
+          <li className="cursor-pointer hover:text-blue-400">Orders</li>
+        </ul>
+      </nav>
+    </aside>
+  );
+}
+
+export default Sidebar;
