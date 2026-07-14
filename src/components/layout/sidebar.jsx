@@ -1,3 +1,5 @@
+import { NavLink } from "react-router-dom";
+
 function Sidebar() {
   return (
     <aside className="w-64 min-h-screen bg-slate-900 text-white p-6">
@@ -5,8 +7,12 @@ function Sidebar() {
 
       <nav className="mt-10">
         <ul className="space-y-4">
-          <li className="cursor-pointer hover:text-blue-400">Dashboard</li>
-          <li className="cursor-pointer hover:text-blue-400">Products</li>
+          <NavLink to="/dashboard">
+  Dashboard
+</NavLink>
+          <NavLink to="/products">
+  Products
+</NavLink>
           <li className="cursor-pointer hover:text-blue-400">Categories</li>
           <li className="cursor-pointer hover:text-blue-400">Orders</li>
         </ul>
