@@ -26,17 +26,47 @@ function Products() {
     status: "Out of Stock",
   },
 ]);
-const addProduct = () => {
-  const newProduct = {
+const [newProduct, setNewProduct] = useState({
+  name: "",
+  category: "",
+  price: "",
+  stock: "",
+});
+const [searchTerm, setSearchTerm] = useState("");
+const filteredProducts = products.filter((product) =>
+  product.name.toLowerCase().includes(searchTerm.toLowerCase())
+);
+const handleAddProduct = () => {
+  if (
+    !newProduct.name ||
+    !newProduct.category ||
+    !newProduct.price ||
+    !newProduct.stock
+  ) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const product = {
     id: products.length + 1,
-    name: "Headphones",
-    category: "Electronics",
-    price: 1999,
-    stock: 15,
-    status: "In Stock",
+    ...newProduct,
+    status: Number(newProduct.stock) > 10 ? "In Stock" : "Low Stock",
   };
 
-  setProducts([...products, newProduct]);
+  setProducts([...products, product]);
+
+  setNewProduct({
+    name: "",
+    category: "",
+    price: "",
+    stock: "",
+  });
+};
+const deleteProduct = (id) => {
+  const updatedProducts = products.filter(
+    (product) => product.id !== id
+  );
+   setProducts(updatedProducts);
 };
   return (
     <div className="p-6">
@@ -45,19 +75,71 @@ const addProduct = () => {
         <h1 className="text-3xl font-bold">Products</h1>
 
         <button
-  onClick={addProduct}
   className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
 >
   + Add Product
 </button>
       </div>
+      <div className="mb-6 rounded-xl bg-white p-6 shadow-md">
+  <h2 className="mb-4 text-xl font-semibold">Add New Product</h2>
 
+  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <input
+      type="text"
+      placeholder="Product Name"
+      value={newProduct.name}
+      onChange={(e) =>
+        setNewProduct({ ...newProduct, name: e.target.value })
+      }
+      className="rounded-lg border p-3"
+    />
+
+    <input
+      type="text"
+      placeholder="Category"
+      value={newProduct.category}
+      onChange={(e) =>
+        setNewProduct({ ...newProduct, category: e.target.value })
+      }
+      className="rounded-lg border p-3"
+    />
+
+    <input
+      type="number"
+      placeholder="Price"
+      value={newProduct.price}
+      onChange={(e) =>
+        setNewProduct({ ...newProduct, price: e.target.value })
+      }
+      className="rounded-lg border p-3"
+    />
+
+    <input
+      type="number"
+      placeholder="Stock"
+      value={newProduct.stock}
+      onChange={(e) =>
+        setNewProduct({ ...newProduct, stock: e.target.value })
+      }
+      className="rounded-lg border p-3"
+    />
+  </div>
+
+  <button
+  onClick={handleAddProduct}
+  className="mt-4 rounded-lg bg-green-600 px-5 py-2 text-white hover:bg-green-700"
+>
+  Save Product
+</button>
+</div>
       <div className="rounded-xl bg-white p-6 shadow-md">
         <input
-          type="text"
-          placeholder="Search products..."
-          className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+  type="text"
+  placeholder="Search products..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+/>
       </div>
        <div className="mt-6 rounded-xl bg-white p-6 shadow-md">
   <table className="w-full">
@@ -68,11 +150,12 @@ const addProduct = () => {
         <th>Price</th>
         <th>Stock</th>
         <th>Status</th>
+        <th>Action</th>
       </tr>
     </thead>
 
   <tbody>
-        {products.map((product) => (
+        {filteredProducts.map((product) => (
           <tr key={product.id} className="border-b hover:bg-gray-50">
            <td className="py-3">{product.name}</td>
            <td>{product.category}</td>
@@ -92,6 +175,14 @@ const addProduct = () => {
           {product.status}
         </span>
       </td>
+      <td>
+  <button
+    onClick={() => deleteProduct(product.id)}
+    className="rounded-lg bg-red-500 px-3 py-1 text-white hover:bg-red-600"
+  >
+    Delete
+  </button>
+</td>
     </tr>
   ))}
   </tbody>
