@@ -1,4 +1,25 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 function Login() {
+  const navigate = useNavigate();
+
+const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+
+const handleLogin = (e) => {
+  e.preventDefault();
+
+  if (
+    email === "admin@stockpilot.com" &&
+    password === "admin123"
+  ) {
+    navigate("/dashboard");
+  } else {
+    alert("Invalid Email or Password");
+  }
+};
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100">
       <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg">
@@ -9,8 +30,10 @@ function Login() {
         <p className="mt-2 text-center text-slate-500">
           Inventory Management System
         </p>
-        <form className="mt-8 space-y-5">
-
+        <form
+  onSubmit={handleLogin}
+  className="mt-8 space-y-5"
+>
   <div>
     <label className="block mb-2 text-sm font-medium text-slate-700">
       Email
@@ -19,18 +42,23 @@ function Login() {
     <input
       type="email"
       placeholder="Enter your email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
       className="w-full rounded-lg border border-gray-300 p-3 focus:border-blue-500 focus:outline-none"
     />
   </div>
 
   <div>
-    <label className="block mb-2 text-sm font-medium text-slate-700">
+    <label 
+    className="block mb-2 text-sm font-medium text-slate-700">
       Password
     </label>
 
     <input
       type="password"
       placeholder="Enter your password"
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
       className="w-full rounded-lg border border-gray-300 p-3 focus:border-blue-500 focus:outline-none"
     />
   </div>
@@ -47,9 +75,11 @@ function Login() {
     Forgot Password?
   </a>
 </div>
+
   <button
-    className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 transition"
-  >
+    type="submit"
+    className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white hover:bg-blue-700 transition">
+
     Login
   </button>
 

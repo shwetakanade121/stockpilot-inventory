@@ -1,31 +1,7 @@
 import { useState } from "react";
+import productsData from "../../data/products";
 function Products() {
-  const [products, setProducts] = useState([
-  {
-    id: 1,
-    name: "Wireless Mouse",
-    category: "Electronics",
-    price: 799,
-    stock: 25,
-    status: "In Stock",
-  },
-  {
-    id: 2,
-    name: "Keyboard",
-    category: "Electronics",
-    price: 1299,
-    stock: 10,
-    status: "Low Stock",
-  },
-  {
-    id: 3,
-    name: "USB Cable",
-    category: "Accessories",
-    price: 299,
-    stock: 0,
-    status: "Out of Stock",
-  },
-]);
+const [products, setProducts] = useState(productsData);
 const [newProduct, setNewProduct] = useState({
   name: "",
   category: "",
@@ -36,6 +12,7 @@ const [searchTerm, setSearchTerm] = useState("");
 const filteredProducts = products.filter((product) =>
   product.name.toLowerCase().includes(searchTerm.toLowerCase())
 );
+const [editingId, setEditingId] = useState(null);
 const handleAddProduct = () => {
   if (
     !newProduct.name ||
@@ -46,7 +23,35 @@ const handleAddProduct = () => {
     alert("Please fill all fields");
     return;
   }
+  if (editingId !== null) {
+  const updatedProducts = products.map((product) =>
+    product.id === editingId
+      ? {
+          ...product,
+          ...newProduct,
+          status:
+            Number(newProduct.stock) > 10
+              ? "In Stock"
+              : Number(newProduct.stock) > 0
+              ? "Low Stock"
+              : "Out of Stock",
+        }
+      : product
+  );
 
+  setProducts(updatedProducts);
+
+  setNewProduct({
+    name: "",
+    category: "",
+    price: "",
+    stock: "",
+  });
+
+  setEditingId(null);
+
+  return;
+}
   const product = {
     id: products.length + 1,
     ...newProduct,
@@ -67,6 +72,16 @@ const deleteProduct = (id) => {
     (product) => product.id !== id
   );
    setProducts(updatedProducts);
+};
+const handleEditProduct = (product) => {
+  setNewProduct({
+    name: product.name,
+    category: product.category,
+    price: product.price,
+    stock: product.stock,
+  });
+
+  setEditingId(product.id);
 };
   return (
     <div className="p-6">
@@ -129,7 +144,7 @@ const deleteProduct = (id) => {
   onClick={handleAddProduct}
   className="mt-4 rounded-lg bg-green-600 px-5 py-2 text-white hover:bg-green-700"
 >
-  Save Product
+  {editingId !== null ? "Update Product" : "Save Product"}
 </button>
 </div>
       <div className="rounded-xl bg-white p-6 shadow-md">
@@ -175,7 +190,14 @@ const deleteProduct = (id) => {
           {product.status}
         </span>
       </td>
-      <td>
+      <td className="space-x-2">
+  <button
+    onClick={() => handleEditProduct(product)}
+    className="rounded-lg bg-yellow-500 px-3 py-1 text-white hover:bg-yellow-600"
+  >
+    Edit
+  </button>
+
   <button
     onClick={() => deleteProduct(product.id)}
     className="rounded-lg bg-red-500 px-3 py-1 text-white hover:bg-red-600"

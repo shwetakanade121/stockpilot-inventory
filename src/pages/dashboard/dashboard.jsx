@@ -19,28 +19,28 @@ function Dashboard() {
           <div className="grid grid-cols-1 gap-6 mt-6 md:grid-cols-2 xl:grid-cols-4">
             <StatsCard
   title="Total Products"
-  value="245"
+  value="30"
   icon={<FaBoxOpen />}
   iconBg="bg-blue-500"
 />
 
 <StatsCard
   title="Categories"
-  value="18"
+  value="8"
   icon={<FaTags />}
   iconBg="bg-green-500"
 />
 
 <StatsCard
   title="Orders"
-  value="132"
+  value="10"
   icon={<FaShoppingCart />}
   iconBg="bg-orange-500"
 />
 
 <StatsCard
   title="Suppliers"
-  value="24"
+  value="5"
   icon={<FaTruck />}
   iconBg="bg-purple-500"
 />

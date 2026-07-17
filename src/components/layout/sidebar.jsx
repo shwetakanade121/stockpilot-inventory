@@ -10,11 +10,21 @@ function Sidebar() {
           <NavLink to="/dashboard">
   Dashboard
 </NavLink>
+<br/>
+<br/>
           <NavLink to="/products">
   Products
 </NavLink>
-          <li className="cursor-pointer hover:text-blue-400">Categories</li>
-          <li className="cursor-pointer hover:text-blue-400">Orders</li>
+<br/>
+<br/>
+          <NavLink to="/categories">
+  Categories
+</NavLink>
+<br/>
+<br/>
+           <NavLink to="/orders">
+  Orders
+</NavLink>
         </ul>
       </nav>
     </aside>
