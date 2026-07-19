@@ -1,5 +1,5 @@
-import AppRoutes from "./routes/AppRoutes";
-import Products from "./pages/products/Products";
+import AppRoutes from "./routes/approutes";
+
 function App() {
   return <AppRoutes />;
 }
