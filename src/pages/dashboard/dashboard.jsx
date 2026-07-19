@@ -1,7 +1,7 @@
 import { FaBoxOpen, FaTags, FaShoppingCart, FaTruck } from "react-icons/fa";
-import Sidebar from "../../components/layout/Sidebar";
-import Navbar from "../../components/layout/Navbar";
-import StatsCard from "../../components/common/StatsCard";
+import Sidebar from "../../components/layout/sidebar";
+import Navbar from "../../components/layout/navbar";
+import StatsCard from "../../components/common/statscard";
 import RecentProductsTable from "../../components/common/RecentProductsTable";
 
 function Dashboard() {

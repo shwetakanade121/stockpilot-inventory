@@ -1,5 +1,5 @@
-import Sidebar from "../../components/layout/Sidebar";
-import Navbar from "../../components/layout/Navbar";
+import Sidebar from "../../components/layout/sidebar";
+import Navbar from "../../components/layout/navbar";
 import { useState } from "react";
 import categoriesData from "../../data/categories";
 
