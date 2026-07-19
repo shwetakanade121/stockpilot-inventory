@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-import Login from "../pages/Login/Login";
-import Dashboard from "../pages/Dashboard/Dashboard";
-import Products from "../pages/Products/Products";
-import Categories from "../pages/Categories/Categories";
-import Orders from "../pages/Orders/Orders";
+import Login from "../pages/login/login";
+import Dashboard from "../pages/dashboard/dashboard";
+import Products from "../pages/products/products";
+import Categories from "../pages/categories/categories";
+import Orders from "../pages/orders/orders";
 
 function AppRoutes() {
   return (
