@@ -1,5 +1,12 @@
 import { FaBell } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+
 function Navbar() {
+  const navigate = useNavigate();
+
+const handleLogout = () => {
+  navigate("/login");
+};
   return (
     <header className="h-16 bg-white shadow flex items-center justify-between px-6">
       <h1 className="text-2xl font-semibold text-slate-800">
@@ -29,6 +36,12 @@ function Navbar() {
     <p className="text-sm text-slate-500">Administrator</p>
   </div>
 </div>
+<button
+  onClick={handleLogout}
+  className="rounded-lg bg-red-500 px-4 py-2 text-white hover:bg-red-600"
+>
+  Logout
+</button>
       </div>
     </header>
   );
